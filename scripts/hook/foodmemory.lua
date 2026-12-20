@@ -1,3 +1,5 @@
+local spicedfoods = require("spicedfoods")
+
 AddComponentPostInit("foodmemory", function(self)
     self.foodcount = 2
     self.recordedfoods = {}
@@ -79,6 +81,15 @@ AddComponentPostInit("foodmemory", function(self)
     function self:GetFoodMultiplier(prefab)
         local count = self:GetMemoryCount(prefab)
         return count > 0 and self.mults ~= nil and self.mults[math.min(#self.mults, count)] or TUNING.WARLY_CHANGE.extra_food_benefits + 1
+    end
+
+    -- 获取调味食物的原始prefab name
+    function self:GetBaseFood(prefab)
+        if TUNING.WARLY_CHANGE.is_spice_food_tweaks then
+            return prefab
+        else
+            return spicedfoods[prefab] ~= nil and spicedfoods[prefab].basename or prefab
+        end
     end
 
     -- local _OnSave = self.OnSave

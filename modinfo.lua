@@ -33,7 +33,7 @@ Gains ​1.2× damage multiplier when wielding freshness-based weapons (e.g. Ham
 ]]
 
 author = "去码头整点薯条, 我家小虎虎"
-version = "2026.9.27"
+version = "2026.12.8"
 
 forumthread = ""
 
@@ -185,16 +185,17 @@ configuration_options =
         default = true
     },
     {
-        name = "fif_slot_portable_cook_pot",
-        label = L and "5 Slots Portable Cook Pot" or "5格便携烹饪锅调整",
-        hover = L and "The portable cook pot now has 5 ingredient slots." or
-            "便携烹饪锅现在只有5格料理格子。",
+        name = "change_slot_portable_cook_pot",
+        label = L and "Portable Crock Pot Slot Adjustment" or "便携烹饪锅格子调整",
         options =
         {
-            { description = L and "Enable" or "开启", data = true },
-            { description = L and "Disable" or "关闭", data = false }
+            { description = L and "5 Slots" or "5格", hover = L and "Portable Crock Pot now has 5 cooking slots, only 3 filled slots are required to start cooking.May be incompatible with auto-cooking mods." 
+                or "便携烹饪锅现在有5格料理格，只需要放入3格容器即可烹饪\n可能与自动烹饪mod不兼容。", data = 5},
+            { description = L and "3 Slots" or "3格", hover = L and "Portable Crock Pot now has 3 cooking slots. Some foods recipe requirements have been adjusted to accommodate this change." 
+                or "便携烹饪锅现在有3格料理格，与此同时修改了部分料理配方以兼容该设置。", data = 3},
+            { description = L and "Disable" or "关闭", data = 4 }
         },
-        default = false
+        default = 4
     },
     {
         name = "food_damage_mult",

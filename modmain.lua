@@ -36,6 +36,7 @@ modimport("scripts/prefabs_init/preparedfoods")     -- 食物属性调整
 modimport("scripts/prefabs_init/warly")             -- 沃利调整
 modimport("scripts/prefabs_init/portableblender")   -- 研磨器
 modimport("scripts/prefabs_init/portablecookpot")   -- 烹饪锅
+modimport("scripts/prefabs_init/craftpot_compat")   -- 智能锅mod(Craft Pot)兼容
 modimport("scripts/prefabs_init/portablespicer")    -- 便携香料站
 -- modimport("scripts/prefabs_init/pigking")        -- 给猪王monstertartare 获得猪王的种子袋
 modimport("scripts/prefabs_init/foodbuffs")         -- 料理buff

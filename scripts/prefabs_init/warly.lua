@@ -57,11 +57,11 @@ local function GetEquip(inst, data)
     local WARLY_DAMAGE_MULT = 1
     for k, v in pairs(EQUIPSLOTS) do
         local equip = inst.components.inventory:GetEquippedItem(v)
-        if equip and equip.components and (equip.components.perishable or equip.components.eater) then
+        if equip and equip.components and (equip.components.perishable or equip.components.eater or equip.components.hunger) then
             WARLY_DAMAGE_MULT = WARLY_DAMAGE_MULT + TUNING.WARLY_CHANGE.food_damage_mult
         end
     end
-    print("WARLY_DAMAGE_MULT:", WARLY_DAMAGE_MULT)
+    -- print("WARLY_DAMAGE_MULT:", WARLY_DAMAGE_MULT)
     inst.components.combat.damagemultiplier = WARLY_DAMAGE_MULT
 end
 

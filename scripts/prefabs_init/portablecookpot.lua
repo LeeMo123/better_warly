@@ -1,25 +1,5 @@
 -- 厨师锅调整
-
--- 三格便携烹饪锅
--- if TUNING.WARLY_CHANGE.tri_slot_portable_cook_pot then
---     local containers = require("containers")
---     local params = containers.params
-
---     params.portablecookpot = deepcopy(params.cookpot)
-
---     local bg_y = 10
---     params.portablecookpot.widget.slotpos = {
---         Vector3(0, 64 + bg_y, 0),
---         Vector3(0, -8 + bg_y, 0),
---         Vector3(0, -80 + bg_y, 0),
---     }
-
---     params.portablecookpot.widget.animbank = "ui_cookpot_1x3"
---     params.portablecookpot.widget.animbuild = "ui_cookpot_1x3"
-
---     params.portablecookpot.widget.buttoninfo.position = Vector3(0, -140 + bg_y, 0)
--- end
-if TUNING.WARLY_CHANGE.fif_slot_portable_cook_pot then
+if TUNING.WARLY_CHANGE.change_slot_portable_cook_pot == 5 then      -- 5格便携烹饪锅
     local containers = require("containers")
     local params = containers.params
 
@@ -43,6 +23,24 @@ if TUNING.WARLY_CHANGE.fif_slot_portable_cook_pot then
     function params.portablecookpot.widget.buttoninfo.validfn(inst)
         return inst.replica.container ~= nil and #inst.replica.container:GetItems() >= 4
     end
+    
+elseif TUNING.WARLY_CHANGE.change_slot_portable_cook_pot == 3 then  -- 三格便携烹饪锅
+    local containers = require("containers")
+    local params = containers.params
+
+    params.portablecookpot = deepcopy(params.cookpot)
+
+    local bg_y = 10
+    params.portablecookpot.widget.slotpos = {
+        Vector3(0, 64 + bg_y, 0),
+        Vector3(0, -8 + bg_y, 0),
+        Vector3(0, -80 + bg_y, 0),
+    }
+
+    params.portablecookpot.widget.animbank = "ui_cookpot_1x3"
+    params.portablecookpot.widget.animbuild = "ui_cookpot_1x3"
+
+    params.portablecookpot.widget.buttoninfo.position = Vector3(0, -140 + bg_y, 0)
 end
 
 -- 且具备保鲜能力与冰箱相同
